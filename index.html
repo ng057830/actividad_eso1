@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Laboratorio de Potencias y Raíces — 1º ESO</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <h1>Laboratorio de Potencias y Raíces</h1>
+    <div class="subtitle">Explora libremente: construye potencias con fichas, visualiza cuadrados, prueba raíces y compara expresiones. Ensayo y error ilimitado 💡</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="grid">
+    <!-- Constructor de Potencias -->
+    <div class="card col-6">
+      <h2>1) Constructor de potencias <span class="pill">a<sup>n</sup> como producto repetido</span></h2>
+
+      <div class="stack">
+        <div class="row">
+          <label for="base">Base a:&nbsp;</label>
+          <input id="base" type="number" min="1" max="12" step="1" value="2" />
+          <input id="baseRange" type="range" min="1" max="12" step="1" value="2" />
+          <span class="chip">a = <span id="baseShow">2</span></span>
+        </div>
+
+        <div class="row">
+          <label for="exp">Exponente n:&nbsp;</label>
+          <input id="exp" type="number" min="0" max="8" step="1" value="3" />
+          <input id="expRange" type="range" min="0" max="8" step="1" value="3" />
+          <span class="chip">n = <span id="expShow">3</span></span>
+        </div>
+
+        <div class="row">
+          <button id="addChip" class="btn-accent">+ Añadir ficha “× a”</button>
+          <button id="removeChip" class="btn-ghost">– Quitar ficha</button>
+          <span class="note">Usa las fichas para “sentir” el exponente: cada ficha añade un factor a.</span>
+        </div>
+
+        <div class="out" id="prodSteps"></div>
+
+        <div class="big mono" id="powerDisplay"></div>
+        <div class="note">Convención: a<sup>0</sup> = 1. Si a = 10, observa cómo crecen las potencias de 10 (ceros).</div>
+
+        <div class="divider"></div>
+        <div class="miniTitle">Visual de cuadrado (solo cuando n = 2)</div>
+        <div class="legend">Haz clic en celdas para contar. Malla de <span id="sqLegend">2 × 2</span> = <span id="sqArea">4</span>.</div>
+        <div class="squareWrap" id="squareWrap"></div>
+      </div>
+    </div>
+
+    <!-- Explorador de Raíces -->
+    <div class="card col-6">
+      <h2>2) Explorador de raíz cuadrada <span class="pill">√x</span></h2>
+      <div class="stack">
+        <div class="row">
+          <label for="rootN">Número x:&nbsp;</label>
+          <input id="rootN" type="number" min="0" step="1" value="144"/>
+          <button id="checkRoot" class="btn-accent">Comprobar</button>
+          <button id="randomSquare" class="btn-ghost">Cuadrado aleatorio</button>
+        </div>
+        <div id="rootOut" class="out"></div>
+        <div class="help">Tip: prueba 4, 9, 16, 25, … y también números entre cuadrados perfectos para ver el intervalo.</div>
+      </div>
+    </div>
+
+    <!-- Comparador de expresiones -->
+    <div class="card col-12">
+      <h2>3) Comparador libre de expresiones <span class="pill">¿son equivalentes?</span></h2>
+      <div class="stack">
+        <div class="row">
+          <label for="exprA">Expr A:&nbsp;</label>
+          <input id="exprA" type="text" placeholder="Ej: 2^4 * 5"/>
+          <label for="exprB">Expr B:&nbsp;</label>
+          <input id="exprB" type="text" placeholder="Ej: 4^2 * 5"/>
+          <button id="compare" class="btn-accent">Comparar</button>
+          <button id="swap" class="btn-ghost">↔ Intercambiar</button>
+          <span class="note">Sintaxis: números naturales, “^” para potencia y “*” para multiplicar (sin paréntesis).</span>
+        </div>
+        <div id="cmpOut" class="out"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>
